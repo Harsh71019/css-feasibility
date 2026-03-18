@@ -1,0 +1,279 @@
+/* ==============================================
+   mfe-css-swap — Theme A: Cyberpunk Neon
+   Loaded via <link> tag injection at runtime.
+   All classes prefixed .mfe-swap- to reduce leakage.
+   ============================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=DM+Sans:wght@400;500;700&display=swap');
+
+/* ── Reset inside MFE ── */
+.mfe-swap-page *, .mfe-swap-page *::before, .mfe-swap-page *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Page ── */
+.mfe-swap-page {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+  background-color: #0a0a0f;
+  color: #f0f0f0;
+  font-family: 'DM Sans', 'Inter', sans-serif;
+}
+
+/* ── Form column ── */
+.mfe-swap-form-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 4rem 2.5rem;
+  background-color: #0a0a0f;
+}
+
+.mfe-swap-form-inner { width: 100%; max-width: 420px; }
+
+/* ── Brand ── */
+.mfe-swap-brand { margin-bottom: 1.5rem; }
+.mfe-swap-brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #ff00ff;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.mfe-swap-brand-dot {
+  width: 8px; height: 8px;
+  border-radius: 9999px;
+  background-color: #00ffff;
+  box-shadow: 0 0 10px rgba(0,255,255,0.6);
+}
+
+/* ── Heading ── */
+.mfe-swap-heading {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #f0f0f0;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+}
+.mfe-swap-heading-accent { color: #00ffff; }
+.mfe-swap-subheading {
+  font-size: 1rem;
+  color: #8888aa;
+  margin-bottom: 1.5rem;
+  line-height: 1.5;
+}
+
+/* ── Form ── */
+.mfe-swap-form { display: flex; flex-direction: column; gap: 1rem; }
+.mfe-swap-field-group { display: flex; flex-direction: column; gap: 0.25rem; }
+.mfe-swap-label { font-size: 0.875rem; font-weight: 500; color: #8888aa; }
+
+.mfe-swap-input-wrapper { position: relative; display: flex; align-items: center; }
+.mfe-swap-input-icon {
+  position: absolute; left: 1rem;
+  color: #8888aa; pointer-events: none;
+  display: flex; align-items: center;
+}
+
+.mfe-swap-input {
+  width: 100%;
+  padding: 0.875rem 1rem 0.875rem 2.5rem;
+  background-color: #0f0f1a;
+  border: 1px solid #444466;
+  border-radius: 2px;
+  color: #f0f0f0;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1rem;
+  outline: none;
+  box-shadow: 0 0 0 1px rgba(255,0,255,0.15);
+  box-sizing: border-box;
+}
+.mfe-swap-input::placeholder { color: #8888aa; opacity: 0.6; }
+.mfe-swap-input:focus {
+  border-color: #ff00ff;
+  box-shadow: 0 0 0 2px rgba(255,0,255,0.4), 0 0 20px rgba(255,0,255,0.15);
+}
+
+.mfe-swap-eye-btn {
+  position: absolute; right: 1rem;
+  background: none; border: none; cursor: pointer;
+  color: #8888aa; padding: 0;
+  display: flex; align-items: center;
+}
+.mfe-swap-eye-btn:hover { color: #ff00ff; }
+
+/* ── Remember / Forgot ── */
+.mfe-swap-remember-row {
+  display: flex; justify-content: space-between;
+  align-items: center; margin-top: 0.25rem;
+}
+.mfe-swap-checkbox-label {
+  display: flex; align-items: center; gap: 0.5rem;
+  font-size: 0.875rem; color: #8888aa; cursor: pointer;
+}
+.mfe-swap-checkbox { width: 16px; height: 16px; accent-color: #ff00ff; cursor: pointer; }
+.mfe-swap-forgot-link { font-size: 0.875rem; color: #ff00ff; text-decoration: none; }
+.mfe-swap-forgot-link:hover { color: #00ffff; text-decoration: underline; }
+
+/* ── Button ── */
+.mfe-swap-sign-in-btn {
+  width: 100%;
+  padding: 0.875rem 1.5rem;
+  background: linear-gradient(135deg, #ff00ff 0%, #00ffff 100%);
+  border: none;
+  border-radius: 2px;
+  color: #ffffff;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 0 15px rgba(255,0,255,0.4), 0 0 30px rgba(0,255,255,0.1);
+  margin-top: 0.25rem;
+}
+.mfe-swap-sign-in-btn:hover {
+  box-shadow: 0 0 25px rgba(255,0,255,0.6), 0 0 50px rgba(0,255,255,0.2);
+  transform: translateY(-1px);
+}
+.mfe-swap-sign-in-btn:active { transform: translateY(0); }
+
+/* ── Divider ── */
+.mfe-swap-divider { display: flex; align-items: center; gap: 1rem; margin: 0.5rem 0; }
+.mfe-swap-divider-line { flex: 1; height: 1px; background-color: #333355; }
+.mfe-swap-divider-text { font-size: 0.75rem; color: #8888aa; white-space: nowrap; }
+
+/* ── Social buttons ── */
+.mfe-swap-social-row { display: flex; gap: 1rem; }
+.mfe-swap-social-btn {
+  flex: 1; display: flex; align-items: center; justify-content: center;
+  gap: 0.5rem; padding: 0.625rem 1rem;
+  background-color: #1a1a2e;
+  border: 1px solid #333355;
+  border-radius: 2px;
+  color: #f0f0f0;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.875rem; font-weight: 500; cursor: pointer;
+}
+.mfe-swap-social-btn:hover {
+  background-color: #252540;
+  border-color: #ff00ff;
+  box-shadow: 0 0 10px rgba(255,0,255,0.15);
+}
+
+/* ── Footer ── */
+.mfe-swap-footer { text-align: center; margin-top: 1rem; font-size: 0.875rem; color: #8888aa; }
+.mfe-swap-footer-link { color: #ff00ff; font-weight: 500; text-decoration: none; }
+.mfe-swap-footer-link:hover { color: #00ffff; text-decoration: underline; }
+
+/* ── Hero column ── */
+.mfe-swap-hero-col {
+  position: relative;
+  overflow: hidden;
+  display: flex; flex-direction: column;
+  justify-content: center; align-items: center;
+  padding: 3rem;
+  background: linear-gradient(135deg, #0a0a0f 0%, #1a0030 50%, #001a2e 100%);
+  min-height: 100vh;
+}
+
+.mfe-swap-hero-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,0,255,0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,0,255,0.07) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+.mfe-swap-hero-scanlines {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.12) 2px, rgba(0,0,0,0.12) 4px);
+}
+.mfe-swap-hero-box1 {
+  position: absolute; top: 15%; right: 10%;
+  width: 110px; height: 110px;
+  border: 2px solid rgba(0,255,255,0.4);
+  transform: rotate(45deg);
+  box-shadow: 0 0 20px rgba(0,255,255,0.3);
+}
+.mfe-swap-hero-box2 {
+  position: absolute; bottom: 20%; left: 8%;
+  width: 75px; height: 75px;
+  border: 2px solid rgba(255,0,255,0.5);
+  transform: rotate(20deg);
+  box-shadow: 0 0 20px rgba(255,0,255,0.3);
+}
+.mfe-swap-hero-content {
+  position: relative; z-index: 1; text-align: center;
+}
+.mfe-swap-hero-title {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 700;
+  color: #ff00ff;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  line-height: 1.1;
+  text-shadow: 0 0 20px rgba(255,0,255,0.8), 4px 4px 0 rgba(0,255,255,0.4);
+  margin-bottom: 0.5rem;
+}
+.mfe-swap-hero-subtitle {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.7rem;
+  color: rgba(0,255,255,0.7);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+}
+.mfe-swap-hero-terminal {
+  background: rgba(0,0,0,0.6);
+  border: 1px solid rgba(0,255,255,0.3);
+  border-radius: 4px;
+  padding: 1rem 1.5rem;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.72rem;
+  color: rgba(0,255,255,0.6);
+  text-align: left;
+  max-width: 300px;
+  box-shadow: 0 0 20px rgba(0,255,255,0.1);
+}
+.mfe-swap-hero-terminal-green { color: #00ff88; margin-bottom: 3px; }
+.mfe-swap-hero-terminal-pink { color: #ff00ff; margin-top: 3px; }
+
+/* ── Loading overlay ── */
+.mfe-swap-loading {
+  position: fixed; inset: 0; z-index: 9999;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(10,10,15,0.85);
+  backdrop-filter: blur(4px);
+  flex-direction: column; gap: 1rem;
+  font-family: 'Share Tech Mono', monospace;
+  color: rgba(0,255,255,0.7);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+}
+.mfe-swap-loading-spinner {
+  width: 32px; height: 32px;
+  border: 2px solid rgba(255,0,255,0.3);
+  border-top-color: #ff00ff;
+  border-radius: 50%;
+  animation: mfeSwapSpin 0.7s linear infinite;
+}
+@keyframes mfeSwapSpin { to { transform: rotate(360deg); } }
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .mfe-swap-page { grid-template-columns: 1fr; }
+  .mfe-swap-hero-col { display: none; }
+  .mfe-swap-form-col { padding: 2rem 1rem; }
+}

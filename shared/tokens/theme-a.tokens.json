@@ -1,0 +1,75 @@
+{
+  "name": "Cyberpunk Neon",
+  "id": "cyberpunk",
+  "colors": {
+    "bg": "#0a0a0f",
+    "bgAlt": "#12121a",
+    "surface": "#1a1a2e",
+    "surfaceHover": "#252540",
+    "primary": "#ff00ff",
+    "primaryHover": "#cc00cc",
+    "accent": "#00ffff",
+    "accentAlt": "#ff6600",
+    "text": "#f0f0f0",
+    "textMuted": "#8888aa",
+    "textOnPrimary": "#ffffff",
+    "border": "#333355",
+    "borderFocus": "#ff00ff",
+    "error": "#ff4444",
+    "success": "#00ff88",
+    "inputBg": "#0f0f1a",
+    "inputBorder": "#444466",
+    "divider": "#333355"
+  },
+  "typography": {
+    "fontHeading": "'Share Tech Mono', 'Fira Code', monospace",
+    "fontBody": "'DM Sans', 'Inter', sans-serif",
+    "fontSizeXs": "0.75rem",
+    "fontSizeSm": "0.875rem",
+    "fontSizeMd": "1rem",
+    "fontSizeLg": "1.25rem",
+    "fontSizeXl": "1.5rem",
+    "fontSize2xl": "2rem",
+    "fontSize3xl": "2.5rem",
+    "fontWeightNormal": "400",
+    "fontWeightMedium": "500",
+    "fontWeightBold": "700",
+    "letterSpacingWide": "0.08em",
+    "lineHeightTight": "1.2",
+    "lineHeightNormal": "1.5",
+    "textTransformHeading": "uppercase"
+  },
+  "spacing": {
+    "xs": "0.25rem",
+    "sm": "0.5rem",
+    "md": "1rem",
+    "lg": "1.5rem",
+    "xl": "2rem",
+    "2xl": "3rem",
+    "3xl": "4rem"
+  },
+  "borders": {
+    "radiusSm": "2px",
+    "radiusMd": "4px",
+    "radiusLg": "6px",
+    "radiusFull": "9999px",
+    "widthDefault": "1px",
+    "widthThick": "2px"
+  },
+  "shadows": {
+    "card": "0 0 20px rgba(255, 0, 255, 0.15), 0 0 40px rgba(0, 255, 255, 0.05)",
+    "cardHover": "0 0 30px rgba(255, 0, 255, 0.3), 0 0 60px rgba(0, 255, 255, 0.1)",
+    "input": "0 0 0 1px rgba(255, 0, 255, 0.2)",
+    "inputFocus": "0 0 0 2px rgba(255, 0, 255, 0.5), 0 0 20px rgba(255, 0, 255, 0.2)",
+    "button": "0 0 15px rgba(255, 0, 255, 0.4), 0 0 30px rgba(0, 255, 255, 0.1)",
+    "buttonHover": "0 0 25px rgba(255, 0, 255, 0.6), 0 0 50px rgba(0, 255, 255, 0.2)",
+    "glow": "0 0 40px rgba(255, 0, 255, 0.3)"
+  },
+  "effects": {
+    "transitionFast": "150ms ease",
+    "transitionDefault": "250ms ease",
+    "transitionSlow": "400ms ease",
+    "buttonGradient": "linear-gradient(135deg, #ff00ff 0%, #00ffff 100%)",
+    "heroBgGradient": "linear-gradient(135deg, #0a0a0f 0%, #1a0030 50%, #001a2e 100%)"
+  }
+}

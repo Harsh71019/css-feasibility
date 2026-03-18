@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "module": "CommonJS",
+    "moduleResolution": "node"
+  },
+  "include": [
+    "host/webpack.config.ts",
+    "mfe-css-swap/webpack.config.ts",
+    "mfe-scss/webpack.config.ts",
+    "mfe-css-vars/webpack.config.ts",
+    "mfe-css-modules/webpack.config.ts",
+    "mfe-tailwind/webpack.config.ts"
+  ]
+}

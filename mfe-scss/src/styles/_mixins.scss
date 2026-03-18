@@ -1,0 +1,53 @@
+@use 'variables-a' as *;
+@use 'variables-b' as *;
+
+// ---------------------------------------------------
+// @mixin themed($property, $key)
+//
+// Outputs two selector blocks: one for .theme-cyberpunk
+// and one for .theme-corporate, resolving the token
+// value from the corresponding SCSS map.
+//
+// Usage inside a CSS module selector:
+//   .heading {
+//     @include themed('color', 'color-text');
+//   }
+//
+// Compiles to:
+//   :global(.theme-cyberpunk) .heading { color: #f0f0f0; }
+//   :global(.theme-corporate) .heading { color: #2d3748; }
+// ---------------------------------------------------
+@mixin themed($property, $key) {
+  :global(.theme-cyberpunk) & {
+    #{$property}: map-get($theme-a, $key);
+  }
+  :global(.theme-corporate) & {
+    #{$property}: map-get($theme-b, $key);
+  }
+}
+
+// Shorthand: themed background + color together (very common pattern)
+@mixin themed-surface($bg-key: 'color-surface', $text-key: 'color-text') {
+  @include themed('background-color', $bg-key);
+  @include themed('color', $text-key);
+}
+
+// Shorthand: themed border
+@mixin themed-border($key: 'color-border') {
+  :global(.theme-cyberpunk) & {
+    border-color: map-get($theme-a, $key);
+  }
+  :global(.theme-corporate) & {
+    border-color: map-get($theme-b, $key);
+  }
+}
+
+// Transition helper — uses each theme's own transition speed
+@mixin themed-transition($properties...) {
+  :global(.theme-cyberpunk) & {
+    transition: #{$properties} map-get($theme-a, 'transition-default');
+  }
+  :global(.theme-corporate) & {
+    transition: #{$properties} map-get($theme-b, 'transition-default');
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "mfe-theming-poc",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"pnpm --filter @mfe-poc/host dev\" \"pnpm --filter @mfe-poc/mfe-css-swap dev\" \"pnpm --filter @mfe-poc/mfe-scss dev\" \"pnpm --filter @mfe-poc/mfe-css-vars dev\" \"pnpm --filter @mfe-poc/mfe-css-modules dev\" \"pnpm --filter @mfe-poc/mfe-tailwind dev\"",
+    "build": "pnpm -r build",
+    "start": "concurrently \"pnpm --filter @mfe-poc/host start\" \"pnpm --filter mfe-* start\"",
+    "clean": "pnpm -r exec rm -rf dist node_modules"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "typescript": "^5.3.3"
+  }
+}

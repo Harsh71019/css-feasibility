@@ -1,0 +1,8 @@
+packages:
+  - 'host'
+  - 'mfe-css-swap'
+  - 'mfe-scss'
+  - 'mfe-css-vars'
+  - 'mfe-css-modules'
+  - 'mfe-tailwind'
+  - 'shared'

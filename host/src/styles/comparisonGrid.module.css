@@ -1,0 +1,154 @@
+/* ── Comparison Grid ────────────────────────────────── */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 10px;
+  padding: 10px;
+  height: 100%;
+  box-sizing: border-box;
+  background: var(--shell-bg);
+  overflow: hidden;
+}
+
+/* Last row with fewer items — span logic handled by .cellLast */
+.cell {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--shell-border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--shell-sidebar);
+  min-height: 0;
+  transition: border-color 0.2s ease;
+}
+
+.cell:hover {
+  border-color: rgba(124,111,255,0.3);
+}
+
+/* 5th cell spans across remaining columns, centered via grid placement */
+.cellLast {
+  grid-column: 2 / 3;
+}
+
+.cellFrame {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Offline / loading states */
+.cellOffline {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  color: var(--shell-text-muted);
+  font-family: '"Share Tech Mono", monospace';
+  font-size: 0.8rem;
+  padding: 2rem;
+  text-align: center;
+}
+
+.offlineIcon {
+  font-size: 2rem;
+  opacity: 0.4;
+}
+
+.offlineTitle {
+  font-weight: 600;
+  color: var(--shell-text-muted);
+}
+
+.offlineHint {
+  font-size: 0.7rem;
+  color: #3a3a55;
+  font-family: 'Share Tech Mono', monospace;
+}
+
+/* Sentinel result banner (shown in grid header) */
+.sentinelBanner {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.4rem 0.75rem;
+  margin-bottom: 2px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  border-radius: 6px;
+  letter-spacing: 0.03em;
+}
+
+.sentinelPass {
+  background: rgba(0,255,136,0.08);
+  border: 1px solid rgba(0,255,136,0.2);
+  color: #00ff88;
+}
+
+.sentinelFail {
+  background: rgba(255,107,107,0.08);
+  border: 1px solid rgba(255,107,107,0.2);
+  color: #ff6b6b;
+}
+
+.sentinelUnknown {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--shell-border);
+  color: var(--shell-text-muted);
+}
+
+/* Grid header bar */
+.gridHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0 8px;
+  flex-shrink: 0;
+}
+
+.gridHeaderLeft {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.gridTitle {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--shell-text-muted);
+}
+
+.gridWrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 10px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+  }
+  .cellLast {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+  .cellLast {
+    grid-column: 1;
+  }
+}

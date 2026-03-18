@@ -1,0 +1,335 @@
+/* =====================================================
+   mfe-css-vars — Login Page
+   All values reference CSS custom properties from tokens.css.
+   Zero hardcoded colours, sizes, or fonts.
+   ===================================================== */
+
+.loginPage {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  transition:
+    background-color var(--effect-transition-default),
+    color var(--effect-transition-default);
+}
+
+/* ── Form column ──────────────────────────────────── */
+.formColumn {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: var(--spacing-3xl) var(--spacing-2xl);
+  background-color: var(--color-bg);
+  transition: background-color var(--effect-transition-default);
+}
+
+.formInner {
+  width: 100%;
+  max-width: 420px;
+}
+
+/* ── Brand / logo ─────────────────────────────────── */
+.brand {
+  margin-bottom: var(--spacing-xl);
+}
+
+.brandMark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary);
+  letter-spacing: var(--font-letter-spacing-wide);
+  text-transform: var(--font-text-transform-heading);
+  transition: color var(--effect-transition-default);
+}
+
+.brandDot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--border-radius-full);
+  background-color: var(--color-accent);
+  box-shadow: var(--shadow-glow);
+  transition: background-color var(--effect-transition-default), box-shadow var(--effect-transition-default);
+}
+
+/* ── Heading ──────────────────────────────────────── */
+.heading {
+  font-family: var(--font-heading);
+  font-size: var(--font-size3xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+  letter-spacing: var(--font-letter-spacing-wide);
+  text-transform: var(--font-text-transform-heading);
+  line-height: var(--font-line-height-tight);
+  margin: 0 0 var(--spacing-sm);
+  transition: color var(--effect-transition-default);
+}
+
+.subheading {
+  font-size: var(--font-size-md);
+  color: var(--color-text-muted);
+  margin: 0 0 var(--spacing-xl);
+  line-height: var(--font-line-height-normal);
+  transition: color var(--effect-transition-default);
+}
+
+/* ── Form ─────────────────────────────────────────── */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-muted);
+  transition: color var(--effect-transition-default);
+}
+
+.inputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.inputIcon {
+  position: absolute;
+  left: var(--spacing-md);
+  color: var(--color-text-muted);
+  pointer-events: none;
+  transition: color var(--effect-transition-default);
+  display: flex;
+  align-items: center;
+}
+
+.input {
+  width: 100%;
+  padding: var(--spacing-md) var(--spacing-md) var(--spacing-md) calc(var(--spacing-md) * 2.5);
+  background-color: var(--color-input-bg);
+  border: var(--border-width-default) solid var(--color-input-border);
+  border-radius: var(--border-radius-md);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--font-size-md);
+  box-shadow: var(--shadow-input);
+  outline: none;
+  box-sizing: border-box;
+  transition:
+    background-color var(--effect-transition-default),
+    border-color var(--effect-transition-default),
+    box-shadow var(--effect-transition-default),
+    color var(--effect-transition-default);
+}
+
+.input::placeholder {
+  color: var(--color-text-muted);
+  opacity: 0.6;
+}
+
+.input:focus {
+  border-color: var(--color-border-focus);
+  box-shadow: var(--shadow-input-focus);
+}
+
+.eyeButton {
+  position: absolute;
+  right: var(--spacing-md);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--color-text-muted);
+  padding: 0;
+  display: flex;
+  align-items: center;
+  transition: color var(--effect-transition-fast);
+}
+
+.eyeButton:hover {
+  color: var(--color-primary);
+}
+
+/* ── Remember me + Forgot ─────────────────────────── */
+.rememberRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: var(--spacing-xs);
+}
+
+.checkboxLabel {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: color var(--effect-transition-default);
+}
+
+.checkbox {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+.forgotLink {
+  font-size: var(--font-size-sm);
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color var(--effect-transition-fast);
+}
+
+.forgotLink:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+
+/* ── Sign In button ───────────────────────────────── */
+.signInBtn {
+  width: 100%;
+  padding: var(--spacing-md) var(--spacing-lg);
+  background: var(--effect-button-gradient);
+  background-color: var(--color-primary);
+  border: none;
+  border-radius: var(--border-radius-md);
+  color: var(--color-text-on-primary);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--font-letter-spacing-wide);
+  text-transform: var(--font-text-transform-heading);
+  cursor: pointer;
+  box-shadow: var(--shadow-button);
+  margin-top: var(--spacing-xs);
+  transition:
+    box-shadow var(--effect-transition-fast),
+    transform var(--effect-transition-fast),
+    opacity var(--effect-transition-fast);
+}
+
+.signInBtn:hover {
+  box-shadow: var(--shadow-button-hover);
+  transform: translateY(-1px);
+  opacity: 0.92;
+}
+
+.signInBtn:active {
+  transform: translateY(0);
+}
+
+/* ── Divider ──────────────────────────────────────── */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  margin: var(--spacing-sm) 0;
+}
+
+.dividerLine {
+  flex: 1;
+  height: var(--border-width-default);
+  background-color: var(--color-divider);
+  transition: background-color var(--effect-transition-default);
+}
+
+.dividerText {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  transition: color var(--effect-transition-default);
+}
+
+/* ── Social buttons ───────────────────────────────── */
+.socialRow {
+  display: flex;
+  gap: var(--spacing-md);
+}
+
+.socialBtn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-md);
+  background-color: var(--color-surface);
+  border: var(--border-width-default) solid var(--color-border);
+  border-radius: var(--border-radius-md);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition:
+    background-color var(--effect-transition-fast),
+    border-color var(--effect-transition-fast),
+    box-shadow var(--effect-transition-fast);
+}
+
+.socialBtn:hover {
+  background-color: var(--color-surface-hover);
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-card);
+}
+
+/* ── Footer ───────────────────────────────────────── */
+.footer {
+  text-align: center;
+  margin-top: var(--spacing-md);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  transition: color var(--effect-transition-default);
+}
+
+.footerLink {
+  color: var(--color-primary);
+  font-weight: var(--font-weight-medium);
+  text-decoration: none;
+  transition: color var(--effect-transition-fast);
+}
+
+.footerLink:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+
+/* ── Hero column ──────────────────────────────────── */
+.heroColumn {
+  position: relative;
+  overflow: hidden;
+  background: var(--effect-hero-bg-gradient);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: var(--spacing-3xl);
+  transition: background var(--effect-transition-slow);
+}
+
+/* ── Responsive ───────────────────────────────────── */
+@media (max-width: 768px) {
+  .loginPage {
+    grid-template-columns: 1fr;
+  }
+  .heroColumn {
+    display: none;
+  }
+  .formColumn {
+    padding: var(--spacing-xl) var(--spacing-md);
+  }
+}

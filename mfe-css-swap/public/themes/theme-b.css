@@ -1,0 +1,267 @@
+/* ==============================================
+   mfe-css-swap — Theme B: Corporate Slate
+   Loaded via <link> tag injection at runtime.
+   All classes prefixed .mfe-swap- to reduce leakage.
+   ============================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Source+Sans+Pro:wght@400;600;700&display=swap');
+
+/* ── Reset inside MFE ── */
+.mfe-swap-page *, .mfe-swap-page *::before, .mfe-swap-page *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Page ── */
+.mfe-swap-page {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+  background-color: #f7fafc;
+  color: #2d3748;
+  font-family: 'Source Sans Pro', 'Inter', system-ui, sans-serif;
+}
+
+/* ── Form column ── */
+.mfe-swap-form-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 4rem 2.5rem;
+  background-color: #f7fafc;
+}
+.mfe-swap-form-inner { width: 100%; max-width: 420px; }
+
+/* ── Brand ── */
+.mfe-swap-brand { margin-bottom: 1.5rem; }
+.mfe-swap-brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #1a365d;
+  letter-spacing: 0.02em;
+}
+.mfe-swap-brand-dot {
+  width: 8px; height: 8px;
+  border-radius: 9999px;
+  background-color: #319795;
+}
+
+/* ── Heading ── */
+.mfe-swap-heading {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: #2d3748;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  margin-bottom: 0.5rem;
+}
+.mfe-swap-heading-accent { color: #319795; }
+.mfe-swap-subheading {
+  font-size: 1rem;
+  color: #718096;
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+}
+
+/* ── Form ── */
+.mfe-swap-form { display: flex; flex-direction: column; gap: 1rem; }
+.mfe-swap-field-group { display: flex; flex-direction: column; gap: 0.25rem; }
+.mfe-swap-label { font-size: 0.875rem; font-weight: 600; color: #718096; }
+
+.mfe-swap-input-wrapper { position: relative; display: flex; align-items: center; }
+.mfe-swap-input-icon {
+  position: absolute; left: 1rem;
+  color: #a0aec0; pointer-events: none;
+  display: flex; align-items: center;
+}
+
+.mfe-swap-input {
+  width: 100%;
+  padding: 0.875rem 1rem 0.875rem 2.5rem;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e0;
+  border-radius: 8px;
+  color: #2d3748;
+  font-family: 'Source Sans Pro', system-ui, sans-serif;
+  font-size: 1rem;
+  outline: none;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.mfe-swap-input::placeholder { color: #a0aec0; }
+.mfe-swap-input:focus {
+  border-color: #3182ce;
+  box-shadow: 0 0 0 3px rgba(49,130,206,0.15);
+}
+
+.mfe-swap-eye-btn {
+  position: absolute; right: 1rem;
+  background: none; border: none; cursor: pointer;
+  color: #a0aec0; padding: 0;
+  display: flex; align-items: center;
+}
+.mfe-swap-eye-btn:hover { color: #1a365d; }
+
+/* ── Remember / Forgot ── */
+.mfe-swap-remember-row {
+  display: flex; justify-content: space-between;
+  align-items: center; margin-top: 0.25rem;
+}
+.mfe-swap-checkbox-label {
+  display: flex; align-items: center; gap: 0.5rem;
+  font-size: 0.875rem; color: #718096; cursor: pointer;
+}
+.mfe-swap-checkbox { width: 16px; height: 16px; accent-color: #1a365d; cursor: pointer; }
+.mfe-swap-forgot-link { font-size: 0.875rem; color: #3182ce; text-decoration: none; }
+.mfe-swap-forgot-link:hover { color: #1a365d; text-decoration: underline; }
+
+/* ── Button ── */
+.mfe-swap-sign-in-btn {
+  width: 100%;
+  padding: 0.875rem 1.5rem;
+  background-color: #1a365d;
+  border: none;
+  border-radius: 8px;
+  color: #ffffff;
+  font-family: 'Source Sans Pro', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1), 0 2px 6px rgba(0,0,0,0.05);
+  margin-top: 0.25rem;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+}
+.mfe-swap-sign-in-btn:hover {
+  background-color: #2a4a7f;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.12), 0 2px 4px rgba(0,0,0,0.06);
+  transform: translateY(-1px);
+}
+.mfe-swap-sign-in-btn:active { transform: translateY(0); }
+
+/* ── Divider ── */
+.mfe-swap-divider { display: flex; align-items: center; gap: 1rem; margin: 0.5rem 0; }
+.mfe-swap-divider-line { flex: 1; height: 1px; background-color: #e2e8f0; }
+.mfe-swap-divider-text { font-size: 0.75rem; color: #a0aec0; white-space: nowrap; }
+
+/* ── Social buttons ── */
+.mfe-swap-social-row { display: flex; gap: 1rem; }
+.mfe-swap-social-btn {
+  flex: 1; display: flex; align-items: center; justify-content: center;
+  gap: 0.5rem; padding: 0.625rem 1rem;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  color: #2d3748;
+  font-family: 'Source Sans Pro', sans-serif;
+  font-size: 0.875rem; font-weight: 500; cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.mfe-swap-social-btn:hover {
+  background-color: #edf2f7;
+  border-color: #1a365d;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.07);
+}
+
+/* ── Footer ── */
+.mfe-swap-footer { text-align: center; margin-top: 1rem; font-size: 0.875rem; color: #718096; }
+.mfe-swap-footer-link { color: #1a365d; font-weight: 600; text-decoration: none; }
+.mfe-swap-footer-link:hover { color: #319795; text-decoration: underline; }
+
+/* ── Hero column ── */
+.mfe-swap-hero-col {
+  position: relative;
+  overflow: hidden;
+  display: flex; flex-direction: column;
+  justify-content: center; align-items: center;
+  padding: 3rem;
+  background: linear-gradient(135deg, #ebf4ff 0%, #e6fffa 50%, #f7fafc 100%);
+  min-height: 100vh;
+}
+
+.mfe-swap-hero-dot-grid {
+  position: absolute; inset: 0;
+  background-image: radial-gradient(circle, rgba(26,54,93,0.14) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+.mfe-swap-hero-circle1 {
+  position: absolute; top: -80px; right: -80px;
+  width: 300px; height: 300px;
+  border-radius: 50%;
+  background: rgba(49,151,149,0.07);
+  border: 1px solid rgba(49,151,149,0.13);
+}
+.mfe-swap-hero-circle2 {
+  position: absolute; bottom: -60px; left: -60px;
+  width: 240px; height: 240px;
+  border-radius: 50%;
+  background: rgba(26,54,93,0.05);
+  border: 1px solid rgba(26,54,93,0.1);
+}
+.mfe-swap-hero-content {
+  position: relative; z-index: 1;
+  text-align: center; max-width: 360px;
+}
+.mfe-swap-hero-icon { margin-bottom: 1.5rem; }
+.mfe-swap-hero-title {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
+  font-weight: 700;
+  color: #1a365d;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+.mfe-swap-hero-title-accent { color: #319795; }
+.mfe-swap-hero-subtitle {
+  font-family: 'Source Sans Pro', sans-serif;
+  font-size: 0.9rem; color: #718096; line-height: 1.6;
+  margin-bottom: 1.75rem;
+}
+.mfe-swap-hero-badge {
+  display: flex; align-items: center; gap: 0.75rem;
+  background: rgba(255,255,255,0.7);
+  border: 1px solid rgba(226,232,240,0.8);
+  border-radius: 8px;
+  padding: 0.5rem 1rem; margin-bottom: 0.5rem;
+  backdrop-filter: blur(4px);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+.mfe-swap-hero-badge-icon { font-size: 1rem; }
+.mfe-swap-hero-badge-text {
+  font-family: 'Source Sans Pro', sans-serif;
+  font-size: 0.82rem; font-weight: 500; color: #2d3748;
+}
+
+/* ── Loading overlay ── */
+.mfe-swap-loading {
+  position: fixed; inset: 0; z-index: 9999;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(247,250,252,0.9);
+  backdrop-filter: blur(4px);
+  flex-direction: column; gap: 1rem;
+  font-family: 'Source Sans Pro', sans-serif;
+  color: #718096; font-size: 0.875rem;
+}
+.mfe-swap-loading-spinner {
+  width: 32px; height: 32px;
+  border: 2px solid rgba(26,54,93,0.2);
+  border-top-color: #1a365d;
+  border-radius: 50%;
+  animation: mfeSwapSpin 0.7s linear infinite;
+}
+@keyframes mfeSwapSpin { to { transform: rotate(360deg); } }
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .mfe-swap-page { grid-template-columns: 1fr; }
+  .mfe-swap-hero-col { display: none; }
+  .mfe-swap-form-col { padding: 2rem 1rem; }
+}

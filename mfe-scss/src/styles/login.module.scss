@@ -1,0 +1,341 @@
+@use 'mixins' as *;
+@use 'variables-a' as *;
+@use 'variables-b' as *;
+
+// ── Page layout ──────────────────────────────────────
+.loginPage {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+
+  @include themed('background-color', 'color-bg');
+  @include themed('color', 'color-text');
+  @include themed('font-family', 'font-body');
+}
+
+// ── Form column ───────────────────────────────────────
+.formColumn {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 4rem 2.5rem;
+
+  @include themed('background-color', 'color-bg');
+}
+
+.formInner {
+  width: 100%;
+  max-width: 420px;
+}
+
+// ── Brand ─────────────────────────────────────────────
+.brand {
+  margin-bottom: 1.5rem;
+}
+
+.brandMark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+
+  @include themed('font-family', 'font-heading');
+  @include themed('font-size', 'font-size-lg');
+  @include themed('color', 'color-primary');
+  @include themed('letter-spacing', 'letter-spacing-wide');
+  @include themed('text-transform', 'text-transform-heading');
+}
+
+.brandDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+
+  @include themed('background-color', 'color-accent');
+  @include themed('box-shadow', 'shadow-glow');
+}
+
+// ── Heading ───────────────────────────────────────────
+.heading {
+  font-weight: 700;
+  margin: 0 0 0.5rem;
+
+  @include themed('font-family', 'font-heading');
+  @include themed('font-size', 'font-size-3xl');
+  @include themed('color', 'color-text');
+  @include themed('letter-spacing', 'letter-spacing-wide');
+  @include themed('text-transform', 'text-transform-heading');
+  @include themed('line-height', 'line-height-tight');
+}
+
+.headingAccent {
+  @include themed('color', 'color-accent');
+}
+
+.subheading {
+  margin: 0 0 1.5rem;
+
+  @include themed('font-size', 'font-size-md');
+  @include themed('color', 'color-text-muted');
+  @include themed('line-height', 'line-height-normal');
+}
+
+// ── Form ──────────────────────────────────────────────
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.label {
+  font-weight: 500;
+
+  @include themed('font-size', 'font-size-sm');
+  @include themed('color', 'color-text-muted');
+}
+
+.inputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.inputIcon {
+  position: absolute;
+  left: 1rem;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+
+  @include themed('color', 'color-text-muted');
+}
+
+.input {
+  width: 100%;
+  padding: 0.875rem 1rem 0.875rem 2.5rem;
+  outline: none;
+  box-sizing: border-box;
+
+  @include themed('background-color', 'color-input-bg');
+  @include themed('border-color', 'color-input-border');
+  @include themed('border-radius', 'radius-md');
+  @include themed('color', 'color-text');
+  @include themed('font-family', 'font-body');
+  @include themed('font-size', 'font-size-md');
+  @include themed('box-shadow', 'shadow-input');
+
+  // border needs shorthand
+  :global(.theme-cyberpunk) & { border: 1px solid map-get($theme-a, 'color-input-border'); }
+  :global(.theme-corporate) & { border: 1px solid map-get($theme-b, 'color-input-border'); }
+
+  &::placeholder {
+    opacity: 0.6;
+    @include themed('color', 'color-text-muted');
+  }
+
+  &:focus {
+    @include themed('border-color', 'color-border-focus');
+    @include themed('box-shadow', 'shadow-input-focus');
+  }
+}
+
+.eyeButton {
+  position: absolute;
+  right: 1rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+
+  @include themed('color', 'color-text-muted');
+
+  &:hover {
+    @include themed('color', 'color-primary');
+  }
+}
+
+// ── Remember / Forgot row ─────────────────────────────
+.rememberRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.25rem;
+}
+
+.checkboxLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+
+  @include themed('font-size', 'font-size-sm');
+  @include themed('color', 'color-text-muted');
+}
+
+.checkbox {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+
+  @include themed('accent-color', 'color-primary');
+}
+
+.forgotLink {
+  text-decoration: none;
+
+  @include themed('font-size', 'font-size-sm');
+  @include themed('color', 'color-primary');
+
+  &:hover {
+    text-decoration: underline;
+    @include themed('color', 'color-accent');
+  }
+}
+
+// ── Sign In button ────────────────────────────────────
+.signInBtn {
+  width: 100%;
+  padding: 0.875rem 1.5rem;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  margin-top: 0.25rem;
+
+  :global(.theme-cyberpunk) & {
+    background: map-get($theme-a, 'btn-gradient');
+    border-radius: map-get($theme-a, 'radius-md');
+    font-family: map-get($theme-a, 'font-heading');
+    font-size: map-get($theme-a, 'font-size-md');
+    color: map-get($theme-a, 'color-text-on-primary');
+    letter-spacing: map-get($theme-a, 'letter-spacing-wide');
+    text-transform: map-get($theme-a, 'text-transform-heading');
+    box-shadow: map-get($theme-a, 'shadow-button');
+  }
+  :global(.theme-corporate) & {
+    background-color: map-get($theme-b, 'color-primary');
+    border-radius: map-get($theme-b, 'radius-md');
+    font-family: map-get($theme-b, 'font-body');
+    font-size: map-get($theme-b, 'font-size-md');
+    color: map-get($theme-b, 'color-text-on-primary');
+    letter-spacing: map-get($theme-b, 'letter-spacing-wide');
+    text-transform: map-get($theme-b, 'text-transform-heading');
+    box-shadow: map-get($theme-b, 'shadow-button');
+  }
+
+  &:hover {
+    transform: translateY(-1px);
+    @include themed('box-shadow', 'shadow-button-hover');
+  }
+  &:active { transform: translateY(0); }
+}
+
+// ── Divider ───────────────────────────────────────────
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0.5rem 0;
+}
+
+.dividerLine {
+  flex: 1;
+  height: 1px;
+
+  @include themed('background-color', 'color-divider');
+}
+
+.dividerText {
+  white-space: nowrap;
+
+  @include themed('font-size', 'font-size-xs');
+  @include themed('color', 'color-text-muted');
+}
+
+// ── Social buttons ────────────────────────────────────
+.socialRow {
+  display: flex;
+  gap: 1rem;
+}
+
+.socialBtn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1rem;
+  cursor: pointer;
+  font-weight: 500;
+
+  :global(.theme-cyberpunk) & {
+    background-color: map-get($theme-a, 'color-surface');
+    border: 1px solid map-get($theme-a, 'color-border');
+    border-radius: map-get($theme-a, 'radius-md');
+    color: map-get($theme-a, 'color-text');
+    font-family: map-get($theme-a, 'font-body');
+    font-size: map-get($theme-a, 'font-size-sm');
+  }
+  :global(.theme-corporate) & {
+    background-color: map-get($theme-b, 'color-surface');
+    border: 1px solid map-get($theme-b, 'color-border');
+    border-radius: map-get($theme-b, 'radius-md');
+    color: map-get($theme-b, 'color-text');
+    font-family: map-get($theme-b, 'font-body');
+    font-size: map-get($theme-b, 'font-size-sm');
+  }
+
+  &:hover {
+    @include themed('background-color', 'color-surface-hover');
+    @include themed('border-color', 'color-primary');
+  }
+}
+
+// ── Footer ────────────────────────────────────────────
+.footer {
+  text-align: center;
+  margin-top: 1rem;
+
+  @include themed('font-size', 'font-size-sm');
+  @include themed('color', 'color-text-muted');
+}
+
+.footerLink {
+  font-weight: 500;
+  text-decoration: none;
+
+  @include themed('color', 'color-primary');
+
+  &:hover {
+    text-decoration: underline;
+    @include themed('color', 'color-accent');
+  }
+}
+
+// ── Hero column ───────────────────────────────────────
+.heroColumn {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 3rem;
+
+  @include themed('background', 'hero-gradient');
+}
+
+// ── Responsive ────────────────────────────────────────
+@media (max-width: 768px) {
+  .loginPage { grid-template-columns: 1fr; }
+  .heroColumn { display: none; }
+  .formColumn { padding: 2rem 1rem; }
+}

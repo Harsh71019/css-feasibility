@@ -1,0 +1,15 @@
+{
+  "name": "@mfe-poc/shared",
+  "version": "1.0.0",
+  "private": true,
+  "main": "index.ts",
+  "types": "index.ts",
+  "scripts": {
+    "generate-tokens": "ts-node --project tsconfig.node.json tokens/generateCssVars.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^25.5.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.3"
+  }
+}
